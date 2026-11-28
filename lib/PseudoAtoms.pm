@@ -904,7 +904,16 @@ sub calc_favourable_angles
 
     # TODO: should be moved to separate function.
     if( $rand_sweep && ! $rand_step ) {
-
+        my $residue_bond_parameters = collect_bond_parameters( $residue_site );
+        my %residue_bond_parameters =
+            map  { %{ $residue_bond_parameters->{$_} } }
+            grep { exists $residue_bond_parameters->{$_} }
+                @{ $residue_unique_keys };
+        %residue_bond_parameters =
+            %{ filter_bond_parameters( $parameters,
+                                       $residue_site,
+                                       \%residue_bond_parameters,
+                                       $bond_parameters ) };
     }
 
     my %all_bond_parameters = ();
