@@ -14,6 +14,7 @@ our @EXPORT_OK = qw( alt_bond_parameter_names
                      combine_bond_parameters
                      detect_bond_parameter_type
                      filter_bond_parameters
+                     rand_sweep_bond_parameters
                      rotatable_bonds
                      score_bond_parameter_name
                      stretchable_bonds );
@@ -791,6 +792,11 @@ sub filter_bond_parameters
     }
 
     return \%filtered_bond_parameters;
+}
+
+sub rand_sweep_bond_parameters
+{
+    return;
 }
 
 # TODO: should be refactored.

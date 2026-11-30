@@ -33,6 +33,7 @@ use BondParameters qw( alt_bond_parameter_names
                        detect_bond_parameter_type
                        bendable_angles
                        filter_bond_parameters
+                       rand_sweep_bond_parameters
                        rotatable_bonds
                        stretchable_bonds );
 use BondProperties qw( hybridization );
@@ -914,6 +915,8 @@ sub calc_favourable_angles
                                        $residue_site,
                                        \%residue_bond_parameters,
                                        $bond_parameters ) };
+
+        rand_sweep_bond_parameters();
     }
 
     my %all_bond_parameters = ();
