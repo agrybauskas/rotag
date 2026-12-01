@@ -6,6 +6,7 @@ use warnings;
 use Exporter qw( import );
 our @EXPORT_OK = qw( halton_sequence
                      random_sequence
+                     rand_sweep_bond_parameters
                      sample_bond_parameters
                      sample_bond_parameters_qs_parsing );
 
@@ -71,6 +72,55 @@ sub sample_bond_parameters
             ( 0..$sampling_count - 1 );
 
     return \@bond_parameter_values;
+}
+
+sub rand_sweep_bond_parameters
+{
+    my ( $parameters, $atom_site, $bond_parameters, $rand_count ) = @_;
+
+    my $pi = $parameters->{'_[local]_constants'}{'pi'};
+
+    my ( $any_key ) =
+        grep { $atom_site->{$_}{'group_PDB'} ne 'HETATM' }
+        keys %{ $atom_site };
+    my $residue_name = $atom_site->{$any_key}{'label_comp_id'};
+
+    my %bond_parameter_comb = ();
+    my @bond_parameter_names =
+        sort { $bond_parameters->{$a}{'order'} <=>
+               $bond_parameters->{$b}{'order'} ||
+               $bond_parameters->{$a}{'rank'} <=>
+               $bond_parameters->{$b}{'rank'} ||
+               $a cmp $b }
+        keys %{ $bond_parameters };
+
+    my @ranges = ();
+    for my $bond_parameter_name ( @bond_parameter_names ) {
+        # my $default_allowed_bond_parameters =
+        #     default_bond_parameter_values(
+        #            $parameters,
+        #            $bond_parameters,
+        #            $residue_name,
+        #            $parameter_name,
+        #            $bond_parameter_count,
+        #            { 'rand_seed' => $rand_seed,
+        #              'rand_step' => $rand_step,
+        #              'original_bond_parameters' =>
+        #                  \%bond_parameters } );
+
+        # my $units = $default_allowed_bond_parameters->{'units'};
+        # my $from =
+        #     $units eq 'degrees' ?
+        #     $default_allowed_bond_parameters->{'from'} * $pi / 180.0 :
+        #     $default_allowed_bond_parameters->{'from'};
+        # my $to =
+        #     $units eq 'degrees' ?
+        #     $default_allowed_bond_parameters->{'to'} * $pi / 180.0 :
+        #     $default_allowed_bond_parameters->{'to'};
+        # push @ranges, [ $from, $to ];
+    }
+
+    return \%bond_parameter_comb;
 }
 
 #

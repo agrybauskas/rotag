@@ -33,7 +33,6 @@ use BondParameters qw( alt_bond_parameter_names
                        detect_bond_parameter_type
                        bendable_angles
                        filter_bond_parameters
-                       rand_sweep_bond_parameters
                        rotatable_bonds
                        stretchable_bonds );
 use BondProperties qw( hybridization );
@@ -65,6 +64,7 @@ use PDBxParser qw( atom_site_to_pdbx
                    split_by
                    unique_residue_key );
 use Sampling qw( random_sequence
+                 rand_sweep_bond_parameters
                  sample_bond_parameters );
 use SidechainModels qw( rotation_translation );
 use Version qw( $VERSION );

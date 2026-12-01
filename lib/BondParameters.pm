@@ -15,7 +15,6 @@ our @EXPORT_OK = qw( alt_bond_parameter_names
                      default_bond_parameter_values
                      detect_bond_parameter_type
                      filter_bond_parameters
-                     rand_sweep_bond_parameters
                      rotatable_bonds
                      score_bond_parameter_name
                      stretchable_bonds );
@@ -794,55 +793,6 @@ sub filter_bond_parameters
     }
 
     return \%filtered_bond_parameters;
-}
-
-sub rand_sweep_bond_parameters
-{
-    my ( $parameters, $atom_site, $bond_parameters, $rand_count ) = @_;
-
-    my $pi = $parameters->{'_[local]_constants'}{'pi'};
-
-    my ( $any_key ) =
-        grep { $atom_site->{$_}{'group_PDB'} ne 'HETATM' }
-        keys %{ $atom_site };
-    my $residue_name = $atom_site->{$any_key}{'label_comp_id'};
-
-    my %bond_parameter_comb = ();
-    my @bond_parameter_names =
-        sort { $bond_parameters->{$a}{'order'} <=>
-               $bond_parameters->{$b}{'order'} ||
-               $bond_parameters->{$a}{'rank'} <=>
-               $bond_parameters->{$b}{'rank'} ||
-               $a cmp $b }
-        keys %{ $bond_parameters };
-
-    my @ranges = ();
-    for my $bond_parameter_name ( @bond_parameter_names ) {
-        # my $default_allowed_bond_parameters =
-        #     default_bond_parameter_values(
-        #            $parameters,
-        #            $bond_parameters,
-        #            $residue_name,
-        #            $parameter_name,
-        #            $bond_parameter_count,
-        #            { 'rand_seed' => $rand_seed,
-        #              'rand_step' => $rand_step,
-        #              'original_bond_parameters' =>
-        #                  \%bond_parameters } );
-
-        # my $units = $default_allowed_bond_parameters->{'units'};
-        # my $from =
-        #     $units eq 'degrees' ?
-        #     $default_allowed_bond_parameters->{'from'} * $pi / 180.0 :
-        #     $default_allowed_bond_parameters->{'from'};
-        # my $to =
-        #     $units eq 'degrees' ?
-        #     $default_allowed_bond_parameters->{'to'} * $pi / 180.0 :
-        #     $default_allowed_bond_parameters->{'to'};
-        # push @ranges, [ $from, $to ];
-    }
-
-    return \%bond_parameter_comb;
 }
 
 # TODO: should be refactored.
