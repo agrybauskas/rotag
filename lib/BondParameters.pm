@@ -796,7 +796,9 @@ sub filter_bond_parameters
 
 sub rand_sweep_bond_parameters
 {
-    return;
+    my ( $parameters, $atom_site, $bond_parameters ) = @_;
+    my %bond_parameter_comb = ();
+    return \%bond_parameter_comb;
 }
 
 # TODO: should be refactored.
