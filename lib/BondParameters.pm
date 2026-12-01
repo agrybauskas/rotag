@@ -1182,7 +1182,7 @@ sub default_bond_parameter_values
 
     return { 'values' =>
                  [ map { [ $_ ] }
-                       @{ sample_bond_parameters(
+                       @{ Sampling::sample_bond_parameters(
                               [ [ 0, 2 * $pi ] ],
                               $bond_parameter_count,
                               1,

@@ -15,6 +15,7 @@ use Math::Prime::Util qw( primes );
 use POSIX;
 
 use BondParameters qw( alt_bond_parameter_names
+                       default_bond_parameter_values
                        detect_bond_parameter_type );
 use Version qw( $VERSION );
 
@@ -76,7 +77,7 @@ sub sample_bond_parameters
 
 sub rand_sweep_bond_parameters
 {
-    my ( $parameters, $atom_site, $bond_parameters, $rand_count ) = @_;
+    my ( $parameters, $atom_site, $bond_parameters, $rand_count, $rand_seed ) = @_;
 
     my $pi = $parameters->{'_[local]_constants'}{'pi'};
 
@@ -96,17 +97,17 @@ sub rand_sweep_bond_parameters
 
     my @ranges = ();
     for my $bond_parameter_name ( @bond_parameter_names ) {
-        # my $default_allowed_bond_parameters =
-        #     default_bond_parameter_values(
-        #            $parameters,
-        #            $bond_parameters,
-        #            $residue_name,
-        #            $parameter_name,
-        #            $bond_parameter_count,
-        #            { 'rand_seed' => $rand_seed,
-        #              'rand_step' => $rand_step,
-        #              'original_bond_parameters' =>
-        #                  \%bond_parameters } );
+        my $default_allowed_bond_parameters =
+            default_bond_parameter_values(
+                   $parameters,
+                   $bond_parameters,
+                   $residue_name,
+                   $bond_parameter_name,
+                   $rand_count,
+                   { 'rand_seed' => $rand_seed,
+                     'rand_step' => $rand_count,
+                     'original_bond_parameters' =>
+                         $bond_parameters } );
 
         # my $units = $default_allowed_bond_parameters->{'units'};
         # my $from =
