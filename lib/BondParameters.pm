@@ -12,6 +12,7 @@ our @EXPORT_OK = qw( alt_bond_parameter_names
                      collect_bond_parameters
                      collect_dihedral_angles
                      combine_bond_parameters
+                     default_bond_parameter_values
                      detect_bond_parameter_type
                      filter_bond_parameters
                      rand_sweep_bond_parameters
@@ -22,6 +23,7 @@ our @EXPORT_OK = qw( alt_bond_parameter_names
 use Carp;
 use Clone qw( clone );
 use List::Util qw( any
+                   shuffle
                    uniq );
 
 use BondPath;
@@ -797,7 +799,49 @@ sub filter_bond_parameters
 sub rand_sweep_bond_parameters
 {
     my ( $parameters, $atom_site, $bond_parameters, $rand_count ) = @_;
+
+    my $pi = $parameters->{'_[local]_constants'}{'pi'};
+
+    my ( $any_key ) =
+        grep { $atom_site->{$_}{'group_PDB'} ne 'HETATM' }
+        keys %{ $atom_site };
+    my $residue_name = $atom_site->{$any_key}{'label_comp_id'};
+
     my %bond_parameter_comb = ();
+    my @bond_parameter_names =
+        sort { $bond_parameters->{$a}{'order'} <=>
+               $bond_parameters->{$b}{'order'} ||
+               $bond_parameters->{$a}{'rank'} <=>
+               $bond_parameters->{$b}{'rank'} ||
+               $a cmp $b }
+        keys %{ $bond_parameters };
+
+    my @ranges = ();
+    for my $bond_parameter_name ( @bond_parameter_names ) {
+        # my $default_allowed_bond_parameters =
+        #     default_bond_parameter_values(
+        #            $parameters,
+        #            $bond_parameters,
+        #            $residue_name,
+        #            $parameter_name,
+        #            $bond_parameter_count,
+        #            { 'rand_seed' => $rand_seed,
+        #              'rand_step' => $rand_step,
+        #              'original_bond_parameters' =>
+        #                  \%bond_parameters } );
+
+        # my $units = $default_allowed_bond_parameters->{'units'};
+        # my $from =
+        #     $units eq 'degrees' ?
+        #     $default_allowed_bond_parameters->{'from'} * $pi / 180.0 :
+        #     $default_allowed_bond_parameters->{'from'};
+        # my $to =
+        #     $units eq 'degrees' ?
+        #     $default_allowed_bond_parameters->{'to'} * $pi / 180.0 :
+        #     $default_allowed_bond_parameters->{'to'};
+        # push @ranges, [ $from, $to ];
+    }
+
     return \%bond_parameter_comb;
 }
 
@@ -1017,5 +1061,183 @@ sub combine_bond_and_energy
     }
     return \%combined_parameters;
 }
+
+#
+# Assign default bond parameter values.
+# Input:
+#     $parameters - general parameters (see Parameters.pm);
+#     $bond_parameters - bond parameter data structure;
+#     $residue_name - residue_name;
+#     $bond_parameter_name - bond parameter name;
+#     $options{'rand_seed'} - random seed;
+#     $options{'rand_step'} - count of random parameter values;
+# Output:
+#     \@values - values of the bond parameters.
+#
+
+# TODO: needs to refactored.
+sub default_bond_parameter_values
+{
+    my ( $parameters, $bond_parameters, $residue_name, $bond_parameter_name,
+         $bond_parameter_count, $options ) = @_;
+    my ( $rand_seed, $rand_step, $original_bond_parameters ) =
+        ( $options->{'rand_seed'},
+          $options->{'rand_step'},
+          $options->{'original_bond_parameters'} );
+
+    my $pi = $parameters->{'_[local]_constants'}{'pi'};
+
+    my ( $bond_parameter_type ) =
+        detect_bond_parameter_type( $bond_parameter_name );
+
+    my $residue_and_bond_name_pairs = {
+        'bond_length' => [
+            # Both residue and parameter names are defined.
+            [ $residue_name, $bond_parameter_name ],
+            # Only bond parameter name is defined.
+            [ '*', $bond_parameter_name ],
+            # Only residue name is defined.
+            [ $residue_name, '*-*' ],
+            # Neither residue nor parameter names are defined.
+            [ '*', '*-*' ],
+        ],
+        'bond_angle' => [
+            # Both residue and parameter names are defined.
+            [ $residue_name, $bond_parameter_name ],
+            # Only bond parameter name is defined.
+            [ '*', $bond_parameter_name ],
+            # Only residue name is defined.
+            [ $residue_name, '*-*-*' ],
+            # Neither residue nor parameter names are defined.
+            [ '*', '*-*-*' ],
+        ],
+        'dihedral_angle' => [
+            # Both residue and parameter names are defined.
+            [ $residue_name, $bond_parameter_name ],
+            # Only bond parameter name is defined.
+            [ '*', $bond_parameter_name ],
+            # Only residue name is defined.
+            [ $residue_name, '*-*-*-*' ],
+            # Neither residue nor parameter names are defined.
+            [ '*', '*-*-*-*' ],
+        ]
+    };
+
+    for my $residue_and_bond_name_pair (
+        @{ $residue_and_bond_name_pairs->{$bond_parameter_type} } ) {
+        my $current_residue_name = $residue_and_bond_name_pair->[0];
+        my $current_bond_parameter_names =
+            alt_bond_parameter_names( $residue_and_bond_name_pair->[1] );
+
+        for my $current_bond_parameter_name ( @{ $current_bond_parameter_names } ) {
+            if( defined $rand_step &&
+                defined $rand_seed &&
+                exists $bond_parameters->{$current_residue_name} &&
+                exists $bond_parameters->{$current_residue_name}
+                                         {$current_bond_parameter_name} ) {
+                if( $rand_step >
+                    scalar @{ $bond_parameters->{$current_residue_name}
+                                                {$current_bond_parameter_name}
+                                                {'values'} } ){
+                    return { 'residue' => $current_residue_name,
+                             'name' => $bond_parameter_name,
+                             'from' => $bond_parameters->{$current_residue_name}
+                                                         {$current_bond_parameter_name}
+                                                         {'from'},
+                             'to' => $bond_parameters->{$current_residue_name}
+                                                         {$current_bond_parameter_name}
+                                                         {'to'},
+                             'units' => $bond_parameters->{$current_residue_name}
+                                                          {$current_bond_parameter_name}
+                                                          {'units'},
+                             'values' =>
+                                 [ map { [ $bond_parameters->{$current_residue_name}
+                                                             {$current_bond_parameter_name}
+                                                             {'values'}[$_] ] }
+                                   ( 0..$#{ $bond_parameters->{$current_residue_name}
+                                                              {$current_bond_parameter_name}
+                                                              {'values'} } ) ] };
+                }
+
+                my @shuffled_idxs =
+                    shuffle( 0..$#{ $bond_parameters->{$current_residue_name}
+                                                      {$current_bond_parameter_name}
+                                                      {'values'} } );
+
+                return { 'residue' => $current_residue_name,
+                         'name' => $bond_parameter_name,
+                         'from' => $bond_parameters->{$current_residue_name}
+                                                     {$current_bond_parameter_name}
+                                                     {'from'},
+                         'to' => $bond_parameters->{$current_residue_name}
+                                                     {$current_bond_parameter_name}
+                                                     {'to'},
+                         'units' => $bond_parameters->{$current_residue_name}
+                                                      {$current_bond_parameter_name}
+                                                      {'units'},
+                         'values' =>
+                             [ map { [ $bond_parameters->{$current_residue_name}
+                                                         {$current_bond_parameter_name}
+                                                         {'values'}[$_] ] }
+                               @shuffled_idxs[0..$rand_step-1] ] };
+            }
+
+            # TODO: optimise here as there are too many conditionals and checks
+            # here.
+            if( exists $bond_parameters->{$current_residue_name} &&
+                exists $bond_parameters->{$current_residue_name}
+                                         {$current_bond_parameter_name} ) {
+                if( defined $bond_parameters->{$current_residue_name}
+                                              {$current_bond_parameter_name}
+                                              {'values'} &&
+                    scalar @{ $bond_parameters->{$current_residue_name}
+                                                {$current_bond_parameter_name}
+                                                {'values'} } == 0 &&
+                    exists $original_bond_parameters->{$bond_parameter_name} ) {
+                    return { 'residue' => $current_residue_name,
+                             'name' => $bond_parameter_name,
+                             'from' => $bond_parameters->{$current_residue_name}
+                                                         {$current_bond_parameter_name}
+                                                         {'from'},
+                             'to' => $bond_parameters->{$current_residue_name}
+                                                         {$current_bond_parameter_name}
+                                                         {'to'},
+                             'units' => $bond_parameters->{$current_residue_name}
+                                                          {$current_bond_parameter_name}
+                                                          {'units'},
+                             'values' =>
+                                 [ [ $original_bond_parameters->{$bond_parameter_name}
+                                                                {'value'} ] ] };
+                } else {
+                    return { 'residue' => $current_residue_name,
+                             'name' => $bond_parameter_name,
+                             'from' => $bond_parameters->{$current_residue_name}
+                                                         {$current_bond_parameter_name}
+                                                         {'from'},
+                             'to' => $bond_parameters->{$current_residue_name}
+                                                         {$current_bond_parameter_name}
+                                                         {'to'},
+                             'units' => $bond_parameters->{$current_residue_name}
+                                                          {$current_bond_parameter_name}
+                                                          {'units'},
+                             'values' =>
+                                 [ map { [ $_ ] }
+                                      @{ $bond_parameters->{$current_residue_name}
+                                                           {$current_bond_parameter_name}
+                                                           {'values'} } ] };
+                }
+            }
+        }
+    }
+
+    return { 'values' =>
+                 [ map { [ $_ ] }
+                       @{ sample_bond_parameters(
+                              [ [ 0, 2 * $pi ] ],
+                              $bond_parameter_count,
+                              1,
+                              ( $bond_parameter_type eq 'dihedral_angle' ? 0 : 1 )
+                              ) } ] };
+    }
 
 1;
