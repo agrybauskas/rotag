@@ -79,7 +79,8 @@ sub rand_sweep_bond_parameters
 {
     my ( $parameters, $atom_site, $bond_parameters, $options ) = @_;
 
-    my ( $origin_bond_parameters ) = ( $options->{'origin_bond_parameters'} );
+    my ( $rand_step, $origin_bond_parameters ) =
+        ( $options->{'rand_step'}, $options->{'origin_bond_parameters'} );
     my $pi = $parameters->{'_[local]_constants'}{'pi'};
 
     my ( $any_key ) =
@@ -118,6 +119,9 @@ sub rand_sweep_bond_parameters
 
         push @ranges, [ $from, $to ];
     }
+
+    my @rand_bond_parameters = @{ random_sequence( \@ranges, $rand_step ) };
+    my @rand_energies = map { [ 0.0 ] } @rand_bond_parameters;
 
     return \%bond_parameter_comb;
 }
