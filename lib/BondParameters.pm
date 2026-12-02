@@ -990,7 +990,8 @@ sub combine_bond_and_energy
                 push @{ $combined_parameters{$unique_residue_key}
                                             {$parameter_comb}
                                             {'energy_combinations'} },
-                    [ ( defined $bond_energy->{$rotamer_id}{'value'} ?
+                    [ ( exists $bond_energy->{$rotamer_id} &&
+                        exists $bond_energy->{$rotamer_id}{'value'} ?
                         $bond_energy->{$rotamer_id}{'value'} : 0.0 ) ];
 
                 # HACK: more robust approach than simple addition to the hash

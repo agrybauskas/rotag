@@ -99,6 +99,7 @@ sub rand_sweep_bond_parameters
         keys %{ $origin_bond_parameters };
 
     my @ranges = ();
+    my @units = ();
     for my $bond_parameter_name ( @bond_parameter_names ) {
         my $default_allowed_bond_parameters =
             default_bond_parameter_values(
@@ -119,6 +120,7 @@ sub rand_sweep_bond_parameters
             $default_allowed_bond_parameters->{'to'};
 
         push @ranges, [ $from, $to ];
+        push @units, $units;
     }
 
     my @rand_bond_parameters = @{ random_sequence( \@ranges, $rand_step ) };
@@ -130,7 +132,7 @@ sub rand_sweep_bond_parameters
         for my $name_i ( 0..$#{ $ranges[$range_i] } ) {
             my $name = $bond_parameter_names[$name_i];
             my $atom_ids = $origin_bond_parameters->{$name}{'atom_ids'};
-            my $units = $origin_bond_parameters->{$name}{'units'};
+            my $units = $units[$name_i];
             my $value = $origin_bond_parameters->{$name}{'value'};
             $bond_parameters{$id} = {
                 'id' => $id,
@@ -145,7 +147,7 @@ sub rand_sweep_bond_parameters
         $rotamer_id++;
     }
 
-    # combine_bond_and_energy( $parameters, \%bond_parameters );
+    combine_bond_and_energy( $parameters, \%bond_parameters );
 
     return \%bond_parameter_comb;
 }
