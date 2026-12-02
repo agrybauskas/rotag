@@ -127,13 +127,13 @@ sub rand_sweep_bond_parameters
     my $id = 1;
     my $rotamer_id = 1;
     my %bond_parameters = ();
-    for my $range_i ( 0..$#ranges ) {
-        for my $name_i ( 0..$#{ $ranges[$range_i] } ) {
+    for my $rand_i ( 0..$#rand_bond_parameters ) {
+        for my $name_i ( 0..$#{ $rand_bond_parameters[$rand_i] } ) {
             my $name = $bond_parameter_names[$name_i];
             my $atom_ids = $origin_bond_parameters->{$name}{'atom_ids'};
             my $first_atom_id = $atom_ids->[0];
             my $units = $units[$name_i];
-            my $value = $origin_bond_parameters->{$name}{'value'};
+            my $value = $rand_bond_parameters[$rand_i][$name_i];
             $bond_parameters{$id} = {
                 'id' => $id,
                 'rotamer_id' => $rotamer_id,
