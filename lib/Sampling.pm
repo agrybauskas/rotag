@@ -15,6 +15,7 @@ use Math::Prime::Util qw( primes );
 use POSIX;
 
 use BondParameters qw( alt_bond_parameter_names
+                       combine_bond_and_energy
                        default_bond_parameter_values
                        detect_bond_parameter_type );
 use Version qw( $VERSION );
@@ -124,12 +125,27 @@ sub rand_sweep_bond_parameters
 
     my $id = 1;
     my $rotamer_id = 1;
+    my %bond_parameters = ();
     for my $range_i ( 0..$#ranges ) {
         for my $name_i ( 0..$#{ $ranges[$range_i] } ) {
+            my $name = $bond_parameter_names[$name_i];
+            my $atom_ids = $origin_bond_parameters->{$name}{'atom_ids'};
+            my $units = $origin_bond_parameters->{$name}{'units'};
+            my $value = $origin_bond_parameters->{$name}{'value'};
+            $bond_parameters{$id} = {
+                'id' => $id,
+                'rotamer_id' => $rotamer_id,
+                'atom_ids' => $atom_ids,
+                'type' => $name,
+                'units' => $units,
+                'value' => $value
+            };
             $id++;
         }
         $rotamer_id++;
     }
+
+    # combine_bond_and_energy( $parameters, \%bond_parameters );
 
     return \%bond_parameter_comb;
 }
