@@ -1,1 +1,90 @@
-# A placeholder for the future data.
+data_rotag
+#
+loop_
+_atom_site.group_PDB
+_atom_site.id
+_atom_site.type_symbol
+_atom_site.label_atom_id
+_atom_site.label_alt_id
+_atom_site.label_comp_id
+_atom_site.label_asym_id
+_atom_site.label_entity_id
+_atom_site.label_seq_id
+_atom_site.Cartn_x
+_atom_site.Cartn_y
+_atom_site.Cartn_z
+_atom_site.auth_asym_id
+_atom_site.auth_seq_id
+_atom_site.pdbx_auth_alt_id
+_atom_site.pdbx_PDB_model_num
+_atom_site.[local]_selection_state
+ATOM 1408 N N . ASP A 1 219 33.629 1.247 41.706 A 264 . 1 T
+ATOM 1409 C CA . ASP A 1 219 34.297 2.104 42.669 A 264 . 1 T
+ATOM 1410 C C . ASP A 1 219 34.468 1.397 44.005 A 264 . 1 T
+ATOM 1411 O O . ASP A 1 219 35.468 1.582 44.696 A 264 . 1 T
+ATOM 1412 C CB . ASP A 1 219 33.528 3.419 42.840 A 264 . 1 T
+ATOM 1413 C CG . ASP A 1 219 34.379 4.518 43.459 A 264 . 1 T
+ATOM 1414 O OD1 . ASP A 1 219 35.358 4.940 42.808 A 264 . 1 T
+ATOM 1415 O OD2 . ASP A 1 219 34.073 4.971 44.584 A 264 . 1 T
+ATOM 1416 H H . ASP A 1 219 32.807 1.753 41.376 A 264 . 1 T
+ATOM 1417 H H2 . ASP A 1 219 33.375 0.389 42.196 A 264 . 1 T
+ATOM 1418 H HA . ASP A 1 219 35.271 2.333 42.290 A 264 . 1 T
+ATOM 1419 H HB2 . ASP A 1 219 32.687 3.247 43.479 A 264 . 1 T
+ATOM 1420 H HB3 . ASP A 1 219 33.197 3.753 41.879 A 264 . 1 T
+#
+loop_
+_[local]_rotamer_energy.id
+_[local]_rotamer_energy.rotamer_id
+_[local]_rotamer_energy.calculation_method
+_[local]_rotamer_energy.value
+1 1 composite 11.789993
+2 2 composite 10.905513
+3 3 composite 10.148890
+4 4 composite 5.849962
+5 5 composite 9.093497
+6 6 composite 21.353568
+7 7 composite 15.524317
+8 8 composite 68.601832
+9 9 composite 75.608013
+#
+loop_
+_[local]_rotamer_bond_parameter.id
+_[local]_rotamer_bond_parameter.rotamer_id
+_[local]_rotamer_bond_parameter.label_seq_id
+_[local]_rotamer_bond_parameter.label_comp_id
+_[local]_rotamer_bond_parameter.label_asym_id
+_[local]_rotamer_bond_parameter.pdbx_PDB_model_num
+_[local]_rotamer_bond_parameter.auth_seq_id
+_[local]_rotamer_bond_parameter.auth_asym_id
+_[local]_rotamer_bond_parameter.label_alt_id
+_[local]_rotamer_bond_parameter.atom_1_id
+_[local]_rotamer_bond_parameter.atom_2_id
+_[local]_rotamer_bond_parameter.atom_3_id
+_[local]_rotamer_bond_parameter.atom_4_id
+_[local]_rotamer_bond_parameter.site_1_id
+_[local]_rotamer_bond_parameter.site_2_id
+_[local]_rotamer_bond_parameter.site_3_id
+_[local]_rotamer_bond_parameter.site_4_id
+_[local]_rotamer_bond_parameter.frequency
+_[local]_rotamer_bond_parameter.type
+_[local]_rotamer_bond_parameter.value
+_[local]_rotamer_bond_parameter.units
+1 1 219 ASP A 1 264 A . 1408 1409 1412 1413 . . . . 0.111111 chi1 -108.259 degrees
+2 1 219 ASP A 1 264 A . 1409 1412 1413 1414 . . . . 0.111111 chi2 81.987 degrees
+3 2 219 ASP A 1 264 A . 1408 1409 1412 1413 . . . . 0.111111 chi1 -150.977 degrees
+4 2 219 ASP A 1 264 A . 1409 1412 1413 1414 . . . . 0.111111 chi2 13.940 degrees
+5 3 219 ASP A 1 264 A . 1408 1409 1412 1413 . . . . 0.111111 chi1 -148.936 degrees
+6 3 219 ASP A 1 264 A . 1409 1412 1413 1414 . . . . 0.111111 chi2 30.083 degrees
+7 4 219 ASP A 1 264 A . 1408 1409 1412 1413 . . . . 0.111111 chi1 -167.204 degrees
+8 4 219 ASP A 1 264 A . 1409 1412 1413 1414 . . . . 0.111111 chi2 -84.204 degrees
+9 5 219 ASP A 1 264 A . 1408 1409 1412 1413 . . . . 0.111111 chi1 -84.672 degrees
+10 5 219 ASP A 1 264 A . 1409 1412 1413 1414 . . . . 0.111111 chi2 -17.115 degrees
+11 6 219 ASP A 1 264 A . 1408 1409 1412 1413 . . . . 0.111111 chi1 155.994 degrees
+12 6 219 ASP A 1 264 A . 1409 1412 1413 1414 . . . . 0.111111 chi2 45.170 degrees
+13 7 219 ASP A 1 264 A . 1408 1409 1412 1413 . . . . 0.111111 chi1 -109.738 degrees
+14 7 219 ASP A 1 264 A . 1409 1412 1413 1414 . . . . 0.111111 chi2 -10.349 degrees
+15 8 219 ASP A 1 264 A . 1408 1409 1412 1413 . . . . 0.111111 chi1 128.218 degrees
+16 8 219 ASP A 1 264 A . 1409 1412 1413 1414 . . . . 0.111111 chi2 -33.446 degrees
+17 9 219 ASP A 1 264 A . 1408 1409 1412 1413 . . . . 0.111111 chi1 110.769 degrees
+18 9 219 ASP A 1 264 A . 1409 1412 1413 1414 . . . . 0.111111 chi2 -17.139 degrees
+#
