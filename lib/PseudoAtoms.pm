@@ -924,6 +924,25 @@ sub calc_favourable_angles
                                           'rand_seed' => $rand_seed,
                                           'origin_bond_parameters' =>
                                               \%residue_bond_parameters } );
+
+        for my $unique_residue_key ( sort keys %{ $sweep_bond_parameters } ) {
+            if( ! exists $existing_bond_parameters{$unique_residue_key} ) {
+                $existing_bond_parameters{$unique_residue_key} =
+                    clone $sweep_bond_parameters->{$unique_residue_key};
+                next;
+            }
+
+            for my $bond_parameter_name (
+                sort keys %{ $sweep_bond_parameters->{$unique_residue_key} } ) {
+                next if exists $existing_bond_parameters{$unique_residue_key}
+                                                        {$bond_parameter_name};
+
+                $existing_bond_parameters{$unique_residue_key}
+                                         {$bond_parameter_name} =
+                    $sweep_bond_parameters->{$unique_residue_key}
+                                            {$bond_parameter_name};
+            }
+        }
     }
 
     my %all_bond_parameters = ();

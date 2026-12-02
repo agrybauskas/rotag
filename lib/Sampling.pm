@@ -89,7 +89,6 @@ sub rand_sweep_bond_parameters
         keys %{ $atom_site };
     my $residue_name = $atom_site->{$any_key}{'label_comp_id'};
 
-    my %bond_parameter_comb = ();
     my @bond_parameter_names =
         sort { $origin_bond_parameters->{$a}{'order'} <=>
                $origin_bond_parameters->{$b}{'order'} ||
@@ -156,7 +155,10 @@ sub rand_sweep_bond_parameters
         $rotamer_id++;
     }
 
-    return \%bond_parameter_comb;
+    my $bond_parameter_comb =
+        combine_bond_and_energy( $parameters, \%bond_parameters );
+
+    return $bond_parameter_comb;
 }
 
 #
