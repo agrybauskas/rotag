@@ -132,11 +132,20 @@ sub rand_sweep_bond_parameters
         for my $name_i ( 0..$#{ $ranges[$range_i] } ) {
             my $name = $bond_parameter_names[$name_i];
             my $atom_ids = $origin_bond_parameters->{$name}{'atom_ids'};
+            my $first_atom_id = $atom_ids->[0];
             my $units = $units[$name_i];
             my $value = $origin_bond_parameters->{$name}{'value'};
             $bond_parameters{$id} = {
                 'id' => $id,
                 'rotamer_id' => $rotamer_id,
+                'label_comp_id' => $atom_site->{$first_atom_id}{'label_comp_id'},
+                'label_asym_id' => $atom_site->{$first_atom_id}{'label_asym_id'},
+                'label_alt_id' => $atom_site->{$first_atom_id}{'label_alt_id'},
+                'auth_asym_id' => $atom_site->{$first_atom_id}{'auth_asym_id'},
+                'pdbx_PDB_model_num' =>
+                    $atom_site->{$first_atom_id}{'pdbx_PDB_model_num'},
+                'auth_seq_id' => $atom_site->{$first_atom_id}{'auth_seq_id'},
+                'label_seq_id' => $atom_site->{$first_atom_id}{'label_seq_id'},
                 'atom_ids' => $atom_ids,
                 'type' => $name,
                 'units' => $units,
@@ -146,8 +155,6 @@ sub rand_sweep_bond_parameters
         }
         $rotamer_id++;
     }
-
-    combine_bond_and_energy( $parameters, \%bond_parameters );
 
     return \%bond_parameter_comb;
 }
