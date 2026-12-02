@@ -147,7 +147,7 @@ sub rand_sweep_bond_parameters
                 'label_seq_id' => $atom_site->{$first_atom_id}{'label_seq_id'},
                 'atom_ids' => $atom_ids,
                 'type' => $name,
-                'units' => $units,
+                'units' => $units eq 'degrees' ? 'radians' : $units,
                 'value' => $value
             };
             $id++;
