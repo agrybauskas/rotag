@@ -77,8 +77,9 @@ sub sample_bond_parameters
 
 sub rand_sweep_bond_parameters
 {
-    my ( $parameters, $atom_site, $bond_parameters, $rand_count, $rand_seed ) = @_;
+    my ( $parameters, $atom_site, $bond_parameters, $options ) = @_;
 
+    my ( $origin_bond_parameters ) = ( $options->{'origin_bond_parameters'} );
     my $pi = $parameters->{'_[local]_constants'}{'pi'};
 
     my ( $any_key ) =
@@ -88,12 +89,12 @@ sub rand_sweep_bond_parameters
 
     my %bond_parameter_comb = ();
     my @bond_parameter_names =
-        sort { $bond_parameters->{$a}{'order'} <=>
-               $bond_parameters->{$b}{'order'} ||
-               $bond_parameters->{$a}{'rank'} <=>
-               $bond_parameters->{$b}{'rank'} ||
+        sort { $origin_bond_parameters->{$a}{'order'} <=>
+               $origin_bond_parameters->{$b}{'order'} ||
+               $origin_bond_parameters->{$a}{'rank'} <=>
+               $origin_bond_parameters->{$b}{'rank'} ||
                $a cmp $b }
-        keys %{ $bond_parameters };
+        keys %{ $origin_bond_parameters };
 
     my @ranges = ();
     for my $bond_parameter_name ( @bond_parameter_names ) {
@@ -103,22 +104,19 @@ sub rand_sweep_bond_parameters
                    $bond_parameters,
                    $residue_name,
                    $bond_parameter_name,
-                   $rand_count,
-                   { 'rand_seed' => $rand_seed,
-                     'rand_step' => $rand_count,
-                     'original_bond_parameters' =>
-                         $bond_parameters } );
+                   $options );
 
-        # my $units = $default_allowed_bond_parameters->{'units'};
-        # my $from =
-        #     $units eq 'degrees' ?
-        #     $default_allowed_bond_parameters->{'from'} * $pi / 180.0 :
-        #     $default_allowed_bond_parameters->{'from'};
-        # my $to =
-        #     $units eq 'degrees' ?
-        #     $default_allowed_bond_parameters->{'to'} * $pi / 180.0 :
-        #     $default_allowed_bond_parameters->{'to'};
-        # push @ranges, [ $from, $to ];
+        my $units = $default_allowed_bond_parameters->{'units'};
+        my $from =
+            $units eq 'degrees' ?
+            $default_allowed_bond_parameters->{'from'} * $pi / 180.0 :
+            $default_allowed_bond_parameters->{'from'};
+        my $to =
+            $units eq 'degrees' ?
+            $default_allowed_bond_parameters->{'to'} * $pi / 180.0 :
+            $default_allowed_bond_parameters->{'to'};
+
+        push @ranges, [ $from, $to ];
     }
 
     return \%bond_parameter_comb;

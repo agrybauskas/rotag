@@ -919,9 +919,11 @@ sub calc_favourable_angles
         my $sweep_bond_parameters =
             rand_sweep_bond_parameters( $parameters,
                                         $residue_site,
-                                        \%residue_bond_parameters,
-                                        $rand_sweep,
-                                        $rand_seed );
+                                        $bond_parameters,
+                                        { $rand_sweep,
+                                          $rand_seed,
+                                          'origin_bond_parameters' =>
+                                              \%residue_bond_parameters } );
     }
 
     my %all_bond_parameters = ();
