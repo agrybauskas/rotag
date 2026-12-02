@@ -121,7 +121,15 @@ sub rand_sweep_bond_parameters
     }
 
     my @rand_bond_parameters = @{ random_sequence( \@ranges, $rand_step ) };
-    my @rand_energies = map { [ 0.0 ] } @rand_bond_parameters;
+
+    my $id = 1;
+    my $rotamer_id = 1;
+    for my $range_i ( 0..$#ranges ) {
+        for my $name_i ( 0..$#{ $ranges[$range_i] } ) {
+            $id++;
+        }
+        $rotamer_id++;
+    }
 
     return \%bond_parameter_comb;
 }
