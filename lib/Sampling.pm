@@ -80,8 +80,10 @@ sub rand_sweep_bond_parameters
 {
     my ( $parameters, $atom_site, $bond_parameters, $options ) = @_;
 
-    my ( $rand_step, $origin_bond_parameters ) =
-        ( $options->{'rand_step'}, $options->{'origin_bond_parameters'} );
+    my ( $rand_step, $rand_seed, $origin_bond_parameters ) =
+        ( $options->{'rand_step'},
+          $options->{'rand_seed'},
+          $options->{'origin_bond_parameters'} );
     my $pi = $parameters->{'_[local]_constants'}{'pi'};
 
     my ( $any_key ) =
@@ -122,7 +124,8 @@ sub rand_sweep_bond_parameters
         push @units, $units;
     }
 
-    my @rand_bond_parameters = @{ random_sequence( \@ranges, $rand_step ) };
+    my @rand_bond_parameters =
+        @{ random_sequence( \@ranges, $rand_step, $rand_seed ) };
 
     my $id = 1;
     my $rotamer_id = 1;
@@ -540,7 +543,10 @@ sub resolve_bond_parameters
 
 sub random_sequence
 {
-    my ( $ranges, $count ) = @_;
+    my ( $ranges, $count, $rand_seed ) = @_;
+    if( defined $rand_seed ) {
+        srand( $rand_seed );
+    }
     my @sequence = ();
     foreach( 0..$count-1 ) {
         my @values = ();

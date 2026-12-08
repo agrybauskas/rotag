@@ -1098,8 +1098,9 @@ sub calc_favourable_angles
                             match_parameter_key( $parameter_key_prev,
                                                  [ sort keys %bond_combinations ] );
                     }
+
                     @default_allowed_bond_parameters =
-                        @{ random_sequence( \@ranges, $rand_step ) };
+                        @{ random_sequence( \@ranges, $rand_step, $rand_seed ) };
                     @default_allowed_energies =
                         map { [ 0.0 ] } @default_allowed_bond_parameters;
                 } else {
