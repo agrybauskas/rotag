@@ -1,30 +1,34 @@
-Info: rotag_scan: 1 C 98 . GLU HB3  5
-Info: rotag_scan: 1 C 98 . GLU HB2  4
-Info: rotag_scan: 1 C 98 . GLU CG  4
+Info: rotag_scan: 1 C 98 . GLU HB3  4
+Info: rotag_scan: 1 C 98 . GLU HB2  3
+Info: rotag_scan: 1 C 98 . GLU CG  3
 Info: rotag_scan: 1 C 98 . GLU HG2  5
-Info: rotag_scan: 1 C 98 . GLU CD  3
+Info: rotag_scan: 1 C 98 . GLU CD  5
 Info: rotag_scan: 1 C 98 . GLU HG3  3
 Info: rotag_scan: 1 C 98 . GLU OE2  5
 Info: rotag_scan: 1 C 98 . GLU OE1  5
 Info: rotag_scan: 1 E . . MG MG  5
 Info: rotag_scan: checkable rotamer count: 5
-Info: rotag_scan: 5 rotamer energy sum: -43.0231753873338
-Info: rotag_scan: kept rotamer count: 1
-Info: rotag_scan: 1 C 98 . GLU HB3  5
-Info: rotag_scan: 1 C 98 . GLU HB2  4
-Info: rotag_scan: 1 C 98 . GLU CG  4
+Info: rotag_scan: 1 rotamer energy sum: -50.0289135253942
+Info: rotag_scan: 2 rotamer energy sum: -50.9509808269044
+Info: rotag_scan: 3 rotamer energy sum: -104.572807635522
+Info: rotag_scan: 4 rotamer energy sum: -45.61501166127
+Info: rotag_scan: 5 rotamer energy sum: -48.6009292015822
+Info: rotag_scan: kept rotamer count: 5
+Info: rotag_scan: 1 C 98 . GLU HB3  4
+Info: rotag_scan: 1 C 98 . GLU HB2  3
+Info: rotag_scan: 1 C 98 . GLU CG  3
 Info: rotag_scan: 1 C 98 . GLU HG2  5
 Info: rotag_scan: 1 C 98 . GLU CD  5
-Info: rotag_scan: 1 C 98 . GLU HG3  5
+Info: rotag_scan: 1 C 98 . GLU HG3  3
 Info: rotag_scan: 1 C 98 . GLU OE2  5
 Info: rotag_scan: 1 C 98 . GLU OE1  5
 Info: rotag_scan: 1 E . . MG MG  5
 Info: rotag_scan: checkable rotamer count: 5
-Info: rotag_scan: 1 rotamer energy sum: -81.0979247477337
-Info: rotag_scan: 2 rotamer energy sum: -78.5561778791382
-Info: rotag_scan: 3 rotamer energy sum: -102.269875798602
-Info: rotag_scan: 4 rotamer energy sum: -101.536734176055
-Info: rotag_scan: 5 rotamer energy sum: -88.1364440669261
+Info: rotag_scan: 1 rotamer energy sum: -51.1340752600291
+Info: rotag_scan: 2 rotamer energy sum: -112.840922391138
+Info: rotag_scan: 3 rotamer energy sum: -94.6872566806508
+Info: rotag_scan: 4 rotamer energy sum: -51.5648362424606
+Info: rotag_scan: 5 rotamer energy sum: -50.0356364205282
 Info: rotag_scan: kept rotamer count: 5
 data_rotag
 #
@@ -68,12 +72,16 @@ _[local]_rotamer_energy.id
 _[local]_rotamer_energy.rotamer_id
 _[local]_rotamer_energy.calculation_method
 _[local]_rotamer_energy.value
-1 1 composite -43.023175
-2 2 composite -81.097925
-3 3 composite -78.556178
-4 4 composite -102.269876
-5 5 composite -101.536734
-6 6 composite -88.136444
+1 1 composite -50.028914
+2 2 composite -50.950981
+3 3 composite -104.572808
+4 4 composite -45.615012
+5 5 composite -48.600929
+6 6 composite -51.134075
+7 7 composite -112.840922
+8 8 composite -94.687257
+9 9 composite -51.564836
+10 10 composite -50.035636
 #
 loop_
 _[local]_rotamer_bond_parameter.id
@@ -97,42 +105,66 @@ _[local]_rotamer_bond_parameter.frequency
 _[local]_rotamer_bond_parameter.type
 _[local]_rotamer_bond_parameter.value
 _[local]_rotamer_bond_parameter.units
-1 1 . MG E 1 203 A . 1142 1143 3667 . . . 1 . 0.166667 CD-OE1.MG 170.890 degrees
-2 1 . MG E 1 203 A . 1141 1142 1143 3667 . . . 1 0.166667 CG-CD-OE1.MG 9.722 degrees
-3 1 . MG E 1 203 A . 1143 3667 . . . 1 . . 0.166667 OE1.MG 1.268096 angstrom
-4 1 98 GLU C 1 98 A . 1136 1137 1140 1141 . . . . 0.166667 chi1 -79.489 degrees
-5 1 98 GLU C 1 98 A . 1137 1140 1141 1142 . . . . 0.166667 chi2 -78.574 degrees
-6 1 98 GLU C 1 98 A . 1140 1141 1142 1143 . . . . 0.166667 chi3 88.122 degrees
-7 2 . MG E 1 203 A . 1142 1144 3667 . . . 1 . 0.166667 CD-OE2.MG 123.378 degrees
-8 2 . MG E 1 203 A . 1141 1142 1144 3667 . . . 1 0.166667 CG-CD-OE2.MG 100.223 degrees
-9 2 . MG E 1 203 A . 1144 3667 . . . 1 . . 0.166667 OE2.MG 2.215182 angstrom
-10 2 98 GLU C 1 98 A . 1136 1137 1140 1141 . . . . 0.166667 chi1 -86.174 degrees
-11 2 98 GLU C 1 98 A . 1137 1140 1141 1142 . . . . 0.166667 chi2 -59.980 degrees
-12 2 98 GLU C 1 98 A . 1140 1141 1142 1143 . . . . 0.166667 chi3 -35.888 degrees
-13 3 . MG E 1 203 A . 1142 1144 3667 . . . 1 . 0.166667 CD-OE2.MG 140.987 degrees
-14 3 . MG E 1 203 A . 1141 1142 1144 3667 . . . 1 0.166667 CG-CD-OE2.MG 88.658 degrees
-15 3 . MG E 1 203 A . 1144 3667 . . . 1 . . 0.166667 OE2.MG 2.258452 angstrom
-16 3 98 GLU C 1 98 A . 1136 1137 1140 1141 . . . . 0.166667 chi1 -86.174 degrees
-17 3 98 GLU C 1 98 A . 1137 1140 1141 1142 . . . . 0.166667 chi2 -59.980 degrees
-18 3 98 GLU C 1 98 A . 1140 1141 1142 1143 . . . . 0.166667 chi3 -35.888 degrees
-19 4 . MG E 1 203 A . 1142 1144 3667 . . . 1 . 0.166667 CD-OE2.MG 113.297 degrees
-20 4 . MG E 1 203 A . 1141 1142 1144 3667 . . . 1 0.166667 CG-CD-OE2.MG 133.087 degrees
-21 4 . MG E 1 203 A . 1144 3667 . . . 1 . . 0.166667 OE2.MG 1.834231 angstrom
-22 4 98 GLU C 1 98 A . 1136 1137 1140 1141 . . . . 0.166667 chi1 -86.174 degrees
-23 4 98 GLU C 1 98 A . 1137 1140 1141 1142 . . . . 0.166667 chi2 -59.980 degrees
-24 4 98 GLU C 1 98 A . 1140 1141 1142 1143 . . . . 0.166667 chi3 -35.888 degrees
-25 5 . MG E 1 203 A . 1142 1144 3667 . . . 1 . 0.166667 CD-OE2.MG 130.815 degrees
-26 5 . MG E 1 203 A . 1141 1142 1144 3667 . . . 1 0.166667 CG-CD-OE2.MG 36.452 degrees
-27 5 . MG E 1 203 A . 1144 3667 . . . 1 . . 0.166667 OE2.MG 1.565479 angstrom
-28 5 98 GLU C 1 98 A . 1136 1137 1140 1141 . . . . 0.166667 chi1 -86.174 degrees
-29 5 98 GLU C 1 98 A . 1137 1140 1141 1142 . . . . 0.166667 chi2 -59.980 degrees
-30 5 98 GLU C 1 98 A . 1140 1141 1142 1143 . . . . 0.166667 chi3 -35.888 degrees
-31 6 . MG E 1 203 A . 1142 1144 3667 . . . 1 . 0.166667 CD-OE2.MG 154.642 degrees
-32 6 . MG E 1 203 A . 1141 1142 1144 3667 . . . 1 0.166667 CG-CD-OE2.MG 39.357 degrees
-33 6 . MG E 1 203 A . 1144 3667 . . . 1 . . 0.166667 OE2.MG 1.975742 angstrom
-34 6 98 GLU C 1 98 A . 1136 1137 1140 1141 . . . . 0.166667 chi1 -86.174 degrees
-35 6 98 GLU C 1 98 A . 1137 1140 1141 1142 . . . . 0.166667 chi2 -59.980 degrees
-36 6 98 GLU C 1 98 A . 1140 1141 1142 1143 . . . . 0.166667 chi3 -35.888 degrees
+1 1 . MG E 1 203 A . 1142 1143 3667 . . . 1 . 0.100000 CD-OE1.MG 147.012 degrees
+2 1 . MG E 1 203 A . 1141 1142 1143 3667 . . . 1 0.100000 CG-CD-OE1.MG -148.936 degrees
+3 1 . MG E 1 203 A . 1143 3667 . . . 1 . . 0.100000 OE1.MG 1.271089 angstrom
+4 1 98 GLU C 1 98 A . 1136 1137 1140 1141 . . . . 0.100000 chi1 -69.992 degrees
+5 1 98 GLU C 1 98 A . 1137 1140 1141 1142 . . . . 0.100000 chi2 -69.992 degrees
+6 1 98 GLU C 1 98 A . 1140 1141 1142 1143 . . . . 0.100000 chi3 -54.129 degrees
+7 2 . MG E 1 203 A . 1142 1143 3667 . . . 1 . 0.100000 CD-OE1.MG 147.012 degrees
+8 2 . MG E 1 203 A . 1141 1142 1143 3667 . . . 1 0.100000 CG-CD-OE1.MG -148.936 degrees
+9 2 . MG E 1 203 A . 1143 3667 . . . 1 . . 0.100000 OE1.MG 1.271089 angstrom
+10 2 98 GLU C 1 98 A . 1136 1137 1140 1141 . . . . 0.100000 chi1 -69.992 degrees
+11 2 98 GLU C 1 98 A . 1137 1140 1141 1142 . . . . 0.100000 chi2 -69.992 degrees
+12 2 98 GLU C 1 98 A . 1140 1141 1142 1143 . . . . 0.100000 chi3 81.987 degrees
+13 3 . MG E 1 203 A . 1142 1143 3667 . . . 1 . 0.100000 CD-OE1.MG 107.262 degrees
+14 3 . MG E 1 203 A . 1141 1142 1143 3667 . . . 1 0.100000 CG-CD-OE1.MG -168.407 degrees
+15 3 . MG E 1 203 A . 1143 3667 . . . 1 . . 0.100000 OE1.MG 2.009834 angstrom
+16 3 98 GLU C 1 98 A . 1136 1137 1140 1141 . . . . 0.100000 chi1 -69.992 degrees
+17 3 98 GLU C 1 98 A . 1137 1140 1141 1142 . . . . 0.100000 chi2 -69.992 degrees
+18 3 98 GLU C 1 98 A . 1140 1141 1142 1143 . . . . 0.100000 chi3 81.987 degrees
+19 4 . MG E 1 203 A . 1142 1143 3667 . . . 1 . 0.100000 CD-OE1.MG 147.012 degrees
+20 4 . MG E 1 203 A . 1141 1142 1143 3667 . . . 1 0.100000 CG-CD-OE1.MG -148.936 degrees
+21 4 . MG E 1 203 A . 1143 3667 . . . 1 . . 0.100000 OE1.MG 1.271089 angstrom
+22 4 98 GLU C 1 98 A . 1136 1137 1140 1141 . . . . 0.100000 chi1 -69.992 degrees
+23 4 98 GLU C 1 98 A . 1137 1140 1141 1142 . . . . 0.100000 chi2 -69.992 degrees
+24 4 98 GLU C 1 98 A . 1140 1141 1142 1143 . . . . 0.100000 chi3 13.940 degrees
+25 5 . MG E 1 203 A . 1142 1143 3667 . . . 1 . 0.100000 CD-OE1.MG 147.012 degrees
+26 5 . MG E 1 203 A . 1141 1142 1143 3667 . . . 1 0.100000 CG-CD-OE1.MG -148.936 degrees
+27 5 . MG E 1 203 A . 1143 3667 . . . 1 . . 0.100000 OE1.MG 1.271089 angstrom
+28 5 98 GLU C 1 98 A . 1136 1137 1140 1141 . . . . 0.100000 chi1 -69.992 degrees
+29 5 98 GLU C 1 98 A . 1137 1140 1141 1142 . . . . 0.100000 chi2 -69.992 degrees
+30 5 98 GLU C 1 98 A . 1140 1141 1142 1143 . . . . 0.100000 chi3 -34.996 degrees
+31 6 . MG E 1 203 A . 1142 1144 3667 . . . 1 . 0.100000 CD-OE2.MG 147.012 degrees
+32 6 . MG E 1 203 A . 1141 1142 1144 3667 . . . 1 0.100000 CG-CD-OE2.MG -148.936 degrees
+33 6 . MG E 1 203 A . 1144 3667 . . . 1 . . 0.100000 OE2.MG 1.271089 angstrom
+34 6 98 GLU C 1 98 A . 1136 1137 1140 1141 . . . . 0.100000 chi1 -69.992 degrees
+35 6 98 GLU C 1 98 A . 1137 1140 1141 1142 . . . . 0.100000 chi2 -69.992 degrees
+36 6 98 GLU C 1 98 A . 1140 1141 1142 1143 . . . . 0.100000 chi3 -54.129 degrees
+37 7 . MG E 1 203 A . 1142 1144 3667 . . . 1 . 0.100000 CD-OE2.MG 155.293 degrees
+38 7 . MG E 1 203 A . 1141 1142 1144 3667 . . . 1 0.100000 CG-CD-OE2.MG 155.994 degrees
+39 7 . MG E 1 203 A . 1144 3667 . . . 1 . . 0.100000 OE2.MG 1.590346 angstrom
+40 7 98 GLU C 1 98 A . 1136 1137 1140 1141 . . . . 0.100000 chi1 -69.992 degrees
+41 7 98 GLU C 1 98 A . 1137 1140 1141 1142 . . . . 0.100000 chi2 -69.992 degrees
+42 7 98 GLU C 1 98 A . 1140 1141 1142 1143 . . . . 0.100000 chi3 -54.129 degrees
+43 8 . MG E 1 203 A . 1142 1144 3667 . . . 1 . 0.100000 CD-OE2.MG 175.502 degrees
+44 8 . MG E 1 203 A . 1141 1142 1144 3667 . . . 1 0.100000 CG-CD-OE2.MG -108.259 degrees
+45 8 . MG E 1 203 A . 1144 3667 . . . 1 . . 0.100000 OE2.MG 1.361239 angstrom
+46 8 98 GLU C 1 98 A . 1136 1137 1140 1141 . . . . 0.100000 chi1 -69.992 degrees
+47 8 98 GLU C 1 98 A . 1137 1140 1141 1142 . . . . 0.100000 chi2 -69.992 degrees
+48 8 98 GLU C 1 98 A . 1140 1141 1142 1143 . . . . 0.100000 chi3 -75.488 degrees
+49 9 . MG E 1 203 A . 1142 1144 3667 . . . 1 . 0.100000 CD-OE2.MG 147.012 degrees
+50 9 . MG E 1 203 A . 1141 1142 1144 3667 . . . 1 0.100000 CG-CD-OE2.MG -148.936 degrees
+51 9 . MG E 1 203 A . 1144 3667 . . . 1 . . 0.100000 OE2.MG 1.271089 angstrom
+52 9 98 GLU C 1 98 A . 1136 1137 1140 1141 . . . . 0.100000 chi1 -69.992 degrees
+53 9 98 GLU C 1 98 A . 1137 1140 1141 1142 . . . . 0.100000 chi2 -69.992 degrees
+54 9 98 GLU C 1 98 A . 1140 1141 1142 1143 . . . . 0.100000 chi3 -75.488 degrees
+55 10 . MG E 1 203 A . 1142 1144 3667 . . . 1 . 0.100000 CD-OE2.MG 147.012 degrees
+56 10 . MG E 1 203 A . 1141 1142 1144 3667 . . . 1 0.100000 CG-CD-OE2.MG -148.936 degrees
+57 10 . MG E 1 203 A . 1144 3667 . . . 1 . . 0.100000 OE2.MG 1.271089 angstrom
+58 10 98 GLU C 1 98 A . 1136 1137 1140 1141 . . . . 0.100000 chi1 -69.992 degrees
+59 10 98 GLU C 1 98 A . 1137 1140 1141 1142 . . . . 0.100000 chi2 -69.992 degrees
+60 10 98 GLU C 1 98 A . 1140 1141 1142 1143 . . . . 0.100000 chi3 -34.996 degrees
 #
 loop_
 _struct_conn.id
