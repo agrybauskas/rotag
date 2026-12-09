@@ -234,6 +234,11 @@ my $pi = $parameters->{'_[local]_constants'}{'pi'};
 my $sig_figs_min = $parameters->{'_[local]_constants'}{'sig_figs_min'};
 my $sig_figs_max = $parameters->{'_[local]_constants'}{'sig_figs_max'};
 
+# Set random seed.
+if( defined $rand_seed ) {
+    srand( $rand_seed );
+}
+
 # Parse heteroatom exclusion string.
 my %exclude_hetatom_connections = ();
 for my $hetatom_connection ( split /,/, $exclude_hetatom_connections ) {

@@ -921,7 +921,6 @@ sub calc_favourable_angles
                                         $residue_site,
                                         $bond_parameters,
                                         { 'rand_step' => $rand_sweep,
-                                          'rand_seed' => $rand_seed,
                                           'origin_bond_parameters' =>
                                               \%residue_bond_parameters } );
 
@@ -1100,7 +1099,7 @@ sub calc_favourable_angles
                     }
 
                     @default_allowed_bond_parameters =
-                        @{ random_sequence( \@ranges, $rand_step, $rand_seed ) };
+                        @{ random_sequence( \@ranges, $rand_step ) };
                     @default_allowed_energies =
                         map { [ 0.0 ] } @default_allowed_bond_parameters;
                 } else {
