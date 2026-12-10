@@ -992,6 +992,20 @@ sub combine_bond_and_energy
         #         exists $bond_energy->{$rotamer_id}{'value'} ?
         #         $bond_energy->{$rotamer_id}{'value'} : 0.0 ) ];
 
+        # # HACK: more robust approach than simple addition to the hash
+        # # should be found.
+        # next if $unique_residue_key eq $alt_unique_residue_key;
+
+        # push @{ $combined_parameters{$alt_unique_residue_key}
+        #                             {$parameter_comb}
+        #                             {'bond_combinations'} },
+        #     [ @rotamer_values ];
+        # push @{ $combined_parameters{$alt_unique_residue_key}
+        #                             {$parameter_comb}
+        #                             {'energy_combinations'} },
+        #     [ ( defined $bond_energy->{$rotamer_id}{'value'} ?
+        #         $bond_energy->{$rotamer_id}{'value'} : 0.0 ) ];
+
         # As only final parameter combinations have calculated values, the
         # intermediate combinations will get 0.0 value energies.
         for my $reading_frame ( 1..scalar( @rotamer_names ) ) {
