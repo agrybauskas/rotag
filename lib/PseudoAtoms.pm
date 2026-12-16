@@ -1038,21 +1038,17 @@ sub calc_favourable_angles
                 # TODO: can be optimised by analysing previous bond parameter
                 # combinations.
                 my $parameter_key = parameter_key( \@parameter_names_visited );
-                # my $matched_parameter_key =
-                #     match_parameter_key( $parameter_key,
-                #                          [ keys %{ $existing_bond_parameters{$unique_residue_key} } ] );
-                # if( defined $matched_parameter_key ) {
-                if( exists $existing_bond_parameters{$unique_residue_key}
-                                    {$parameter_key} ) {
+                my $matched_parameter_key =
+                    match_parameter_key( $parameter_key,
+                                         [ keys %{ $existing_bond_parameters{$unique_residue_key} } ] );
+                if( defined $matched_parameter_key ) {
                     $bond_combinations{$parameter_key} =
                         clone $existing_bond_parameters{$unique_residue_key}
-                                                       {$parameter_key}
-                                                       # {$matched_parameter_key}
+                                                       {$matched_parameter_key}
                                                        {'bond_combinations'};
                     $energy_combinations{$parameter_key} =
                         clone $existing_bond_parameters{$unique_residue_key}
-                                                       {$parameter_key}
-                                                       # {$matched_parameter_key}
+                                                       {$matched_parameter_key}
                                                        {'energy_combinations'};
                     next;
                 }
