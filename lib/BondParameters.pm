@@ -973,7 +973,8 @@ sub combine_bond_and_energy
 
             my @bond_parameter_names = ();
             my @bond_parameter_values = ();
-            my $atom_ids = $bond_parameter_groups->{$rotamer_id}{'atom_ids'};
+            my $bond_parameter_ids =
+                $bond_parameter_groups->{$rotamer_id}{'atom_ids'};
             for my $bond_parameter_id ( @{ $atom_ids } ) {
                 my $bond_parameter_name =
                     $bond_parameters->{$bond_parameter_id}{'type'};
@@ -986,7 +987,7 @@ sub combine_bond_and_energy
 
                 if( $bond_parameter_units eq 'degrees' ) {
                     push @bond_parameter_values,
-                        $pi * ( $bond_parameter_value / 180.0);
+                        $pi * ( $bond_parameter_value / 180.0 );
                 } else {
                     push @bond_parameter_values, $bond_parameter_value;
                 }
