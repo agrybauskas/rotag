@@ -950,95 +950,73 @@ sub combine_bond_and_energy
 {
     my ( $parameters, $bond_parameters, $bond_energy ) = @_;
     my $pi = $parameters->{'_[local]_constants'}{'pi'};
-    # TODO: split_by() should be generalised.
+
     my $bond_parameter_groups =
         split_by( { 'atom_site' => $bond_parameters,
                     'attributes' => [ 'rotamer_id' ] }  );
     my %combined_parameters = ();
     for my $rotamer_id ( sort { $a <=> $b } keys %{ $bond_parameter_groups } ) {
-        my $first_atom_id = $bond_parameter_groups->{$rotamer_id}{'atom_ids'}[0];
-        my $unique_residue_key =
-            unique_residue_key( $bond_parameters->{$first_atom_id} );
-        my $alt_unique_residue_key =
-            unique_residue_key( $bond_parameters->{$first_atom_id},
-                                { 'pdbx_auth_alt_id' => '.' } );
-        my @rotamer_names = ();
-        my @rotamer_values = ();
-        for my $bond_parameter_id (
-            @{ $bond_parameter_groups->{$rotamer_id}{'atom_ids'} } ) {
-            push @rotamer_names, $bond_parameters->{$bond_parameter_id}{'type'};
-            if( $bond_parameters->{$bond_parameter_id}{'units'} eq 'degrees' ) {
-                push @rotamer_values,
-                    $pi * ( $bond_parameters->{$bond_parameter_id}{'value'}  /
-                            180.0 );
-            } else {
-                push @rotamer_values,
-                    $bond_parameters->{$bond_parameter_id}{'value'};
+        my $atom_ids = $bond_parameter_groups->{$rotamer_id}{'atom_ids'};
+        my %visited_residue_keys = ();
+        for my $atom_id ( @{ $atom_ids } ) {
+            my $unique_residue_key =
+                unique_residue_key( $bond_parameters->{$atom_id} );
+            my $alt_unique_residue_key =
+                unique_residue_key( $bond_parameters->{$atom_id},
+                                    { 'pdbx_auth_alt_id' => '.' } );
+
+            next if exists $visited_residue_keys{$unique_residue_key};
+            next if exists $visited_residue_keys{$alt_unique_residue_key};
+
+            $visited_residue_keys{$unique_residue_key} = 1;
+            $visited_residue_keys{$alt_unique_residue_key} = 1;
+
+            my @rotamer_names = ();
+            my @rotamer_values = ();
+            for my $bond_parameter_id (
+                @{ $bond_parameter_groups->{$rotamer_id}{'atom_ids'} } ) {
+                push @rotamer_names, $bond_parameters->{$bond_parameter_id}{'type'};
+                if( $bond_parameters->{$bond_parameter_id}{'units'} eq 'degrees' ) {
+                    push @rotamer_values,
+                        $pi * ( $bond_parameters->{$bond_parameter_id}{'value'}  /
+                                180.0 );
+                } else {
+                    push @rotamer_values,
+                        $bond_parameters->{$bond_parameter_id}{'value'};
+                }
             }
-        }
 
-        # next if ! @rotamer_names;
+            next if ! @rotamer_names;
 
-        # my $parameter_comb = join ',', @rotamer_names;
+            my $parameter_comb = join ',', @rotamer_names;
 
-        # push @{ $combined_parameters{$unique_residue_key}
-        #                             {$parameter_comb}
-        #                             {'bond_combinations'} },
-        #     [ @rotamer_values ];
-        # push @{ $combined_parameters{$unique_residue_key}
-        #                             {$parameter_comb}
-        #                             {'energy_combinations'} },
-        #     [ ( exists $bond_energy->{$rotamer_id} &&
-        #         exists $bond_energy->{$rotamer_id}{'value'} ?
-        #         $bond_energy->{$rotamer_id}{'value'} : 0.0 ) ];
+            push @{ $combined_parameters{$unique_residue_key}
+                                        {$parameter_comb}
+                                        {'bond_combinations'} },
+                [ @rotamer_values ];
+            push @{ $combined_parameters{$unique_residue_key}
+                                        {$parameter_comb}
+                                        {'energy_combinations'} },
+                [ ( exists $bond_energy->{$rotamer_id} &&
+                    exists $bond_energy->{$rotamer_id}{'value'} ?
+                    $bond_energy->{$rotamer_id}{'value'} : 0.0 ) ];
 
-        # # HACK: more robust approach than simple addition to the hash
-        # # should be found.
-        # next if $unique_residue_key eq $alt_unique_residue_key;
+            # HACK: more robust approach than simple addition to the hash
+            # should be found.
+            next if $unique_residue_key eq $alt_unique_residue_key;
 
-        # push @{ $combined_parameters{$alt_unique_residue_key}
-        #                             {$parameter_comb}
-        #                             {'bond_combinations'} },
-        #     [ @rotamer_values ];
-        # push @{ $combined_parameters{$alt_unique_residue_key}
-        #                             {$parameter_comb}
-        #                             {'energy_combinations'} },
-        #     [ ( defined $bond_energy->{$rotamer_id}{'value'} ?
-        #         $bond_energy->{$rotamer_id}{'value'} : 0.0 ) ];
-
-        # As only final parameter combinations have calculated values, the
-        # intermediate combinations will get 0.0 value energies.
-        for my $reading_frame ( 1..scalar( @rotamer_names ) ) {
-            for( my $i = 0; $i <= $#rotamer_names - $reading_frame + 1; $i++ ) {
-                my $parameter_comb =
-                    join ',', @rotamer_names[$i..$i+$reading_frame-1];
-                push @{ $combined_parameters{$unique_residue_key}
-                                            {$parameter_comb}
-                                            {'bond_combinations'} },
-                    [ @rotamer_values ];
-                push @{ $combined_parameters{$unique_residue_key}
-                                            {$parameter_comb}
-                                            {'energy_combinations'} },
-                    [ ( exists $bond_energy->{$rotamer_id} &&
-                        exists $bond_energy->{$rotamer_id}{'value'} ?
-                        $bond_energy->{$rotamer_id}{'value'} : 0.0 ) ];
-
-                # HACK: more robust approach than simple addition to the hash
-                # should be found.
-                next if $unique_residue_key eq $alt_unique_residue_key;
-
-                push @{ $combined_parameters{$alt_unique_residue_key}
-                                            {$parameter_comb}
-                                            {'bond_combinations'} },
-                    [ @rotamer_values ];
-                push @{ $combined_parameters{$alt_unique_residue_key}
-                                            {$parameter_comb}
-                                            {'energy_combinations'} },
-                    [ ( defined $bond_energy->{$rotamer_id}{'value'} ?
-                        $bond_energy->{$rotamer_id}{'value'} : 0.0 ) ];
-            }
+            push @{ $combined_parameters{$alt_unique_residue_key}
+                                        {$parameter_comb}
+                                        {'bond_combinations'} },
+                [ @rotamer_values ];
+            push @{ $combined_parameters{$alt_unique_residue_key}
+                                        {$parameter_comb}
+                                        {'energy_combinations'} },
+                [ ( defined $bond_energy->{$rotamer_id}{'value'} ?
+                    $bond_energy->{$rotamer_id}{'value'} : 0.0 ) ];
         }
     }
+
     return \%combined_parameters;
 }
 
