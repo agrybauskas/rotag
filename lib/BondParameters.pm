@@ -971,29 +971,35 @@ sub combine_bond_and_energy
             $visited_residue_keys{$unique_residue_key} = 1;
             $visited_residue_keys{$alt_unique_residue_key} = 1;
 
-            my @rotamer_names = ();
-            my @rotamer_values = ();
-            for my $bond_parameter_id (
-                @{ $bond_parameter_groups->{$rotamer_id}{'atom_ids'} } ) {
-                push @rotamer_names, $bond_parameters->{$bond_parameter_id}{'type'};
-                if( $bond_parameters->{$bond_parameter_id}{'units'} eq 'degrees' ) {
-                    push @rotamer_values,
-                        $pi * ( $bond_parameters->{$bond_parameter_id}{'value'}  /
-                                180.0 );
+            my @bond_parameter_names = ();
+            my @bond_parameter_values = ();
+            my $atom_ids = $bond_parameter_groups->{$rotamer_id}{'atom_ids'};
+            for my $bond_parameter_id ( @{ $atom_ids } ) {
+                my $bond_parameter_name =
+                    $bond_parameters->{$bond_parameter_id}{'type'};
+                my $bond_parameter_units =
+                    $bond_parameters->{$bond_parameter_id}{'units'};
+                my $bond_parameter_value =
+                    $bond_parameters->{$bond_parameter_id}{'value'};
+
+                push @bond_parameter_names, $bond_parameter_name;
+
+                if( $bond_parameter_units eq 'degrees' ) {
+                    push @bond_parameter_values,
+                        $pi * ( $bond_parameter_value / 180.0);
                 } else {
-                    push @rotamer_values,
-                        $bond_parameters->{$bond_parameter_id}{'value'};
+                    push @bond_parameter_values, $bond_parameter_value;
                 }
             }
 
-            next if ! @rotamer_names;
+            next if ! @bond_parameter_names;
 
-            my $parameter_comb = join ',', @rotamer_names;
+            my $parameter_comb = join ',', @bond_parameter_names;
 
             push @{ $combined_parameters{$unique_residue_key}
                                         {$parameter_comb}
                                         {'bond_combinations'} },
-                [ @rotamer_values ];
+                [ @bond_parameter_values ];
             push @{ $combined_parameters{$unique_residue_key}
                                         {$parameter_comb}
                                         {'energy_combinations'} },
@@ -1008,7 +1014,7 @@ sub combine_bond_and_energy
             push @{ $combined_parameters{$alt_unique_residue_key}
                                         {$parameter_comb}
                                         {'bond_combinations'} },
-                [ @rotamer_values ];
+                [ @bond_parameter_values ];
             push @{ $combined_parameters{$alt_unique_residue_key}
                                         {$parameter_comb}
                                         {'energy_combinations'} },
