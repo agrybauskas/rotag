@@ -983,6 +983,41 @@ sub combine_bond_and_energy
                 my $bond_parameter_value =
                     $bond_parameters->{$bond_parameter_id}{'value'};
 
+                my @site_ids =
+                    map { $bond_parameters->{$bond_parameter_id}{$_} }
+                    grep { exists $bond_parameters->{$bond_parameter_id}{$_} }
+                        ( 'site_1_id', 'site_2_id', 'site_3_id', 'site_4_id' );
+
+                my @bond_parameter_all_parts =
+                    split /(-|\.)/, $bond_parameter_name;
+                my @bond_parameter_parts =
+                    map  { $bond_parameter_all_parts[$_] }
+                    grep { $_ % 2 == 0 }
+                         ( 0..$#bond_parameter_all_parts );
+                my @bond_parameter_delimiters =
+                    map  { $bond_parameter_all_parts[$_] }
+                    grep { $_ % 2 > 0 }
+                         ( 0..$#bond_parameter_all_parts );
+                my @updated_bond_parameter_all_parts = ();
+                for my $i ( 0..$#bond_parameter_parts ) {
+                    my $site_id = $site_ids[$i];
+
+                    if( defined $site_id && $site_id ne '.' ) {
+                        push @updated_bond_parameter_all_parts,
+                            $bond_parameter_parts[$i] . '{' . $site_id  . '}';
+                    } else {
+                        push @updated_bond_parameter_all_parts,
+                            $bond_parameter_parts[$i];
+                    }
+
+                    if( $i < $#bond_parameter_parts ) {
+                        push @updated_bond_parameter_all_parts,
+                            $bond_parameter_delimiters[$i];
+                    }
+                }
+                $bond_parameter_name =
+                    join "", @updated_bond_parameter_all_parts;
+
                 push @bond_parameter_names, $bond_parameter_name;
 
                 if( $bond_parameter_units eq 'degrees' ) {
