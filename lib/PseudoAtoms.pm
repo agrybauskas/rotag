@@ -61,6 +61,7 @@ use PDBxParser qw( atom_site_to_pdbx
                    filter_new
                    filter_by_unique_residue_key
                    group_unique_residue_keys
+                   match_unique_residue_key
                    split_by
                    unique_residue_key );
 use Sampling qw( random_sequence
@@ -1011,6 +1012,9 @@ sub calc_favourable_angles
 
             my $unique_residue_key =
                 unique_residue_key( $residue_site->{$atom_id} );
+            my ( $matched_residue_key ) =
+                @{ match_unique_residue_key( [ keys %{ $existing_bond_parameters } ],
+                                             $unique_residue_key ) };
 
             my @ranges = ();  # For random selection.
             my @bond_parameter_names = ();  # For random selection.
@@ -1040,14 +1044,14 @@ sub calc_favourable_angles
                 my $parameter_key = parameter_key( \@parameter_names_visited );
                 my $matched_parameter_key =
                     match_parameter_key( $parameter_key,
-                                         [ keys %{ $existing_bond_parameters{$unique_residue_key} } ] );
+                                         [ keys %{ $existing_bond_parameters{$matched_residue_key} } ] );
                 if( defined $matched_parameter_key ) {
                     $bond_combinations{$parameter_key} =
-                        clone $existing_bond_parameters{$unique_residue_key}
+                        clone $existing_bond_parameters{$matched_residue_key}
                                                        {$matched_parameter_key}
                                                        {'bond_combinations'};
                     $energy_combinations{$parameter_key} =
-                        clone $existing_bond_parameters{$unique_residue_key}
+                        clone $existing_bond_parameters{$matched_residue_key}
                                                        {$matched_parameter_key}
                                                        {'energy_combinations'};
                     next;
