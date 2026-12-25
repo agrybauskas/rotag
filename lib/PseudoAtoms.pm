@@ -1054,6 +1054,27 @@ sub calc_favourable_angles
                         clone $existing_bond_parameters{$matched_residue_key}
                                                        {$matched_parameter_key}
                                                        {'energy_combinations'};
+
+                    # Reorders parameter keys if they do not match.
+                    my $matched_parameter_key_diff =
+                        bond_parameter_key_diff( $parameter_key,
+                                                 $matched_parameter_key );
+
+                    for my $i ( 0..$#{ $bond_combinations{$parameter_key} } ) {
+                        my @reordered_bond_comb = ();
+                        for my $name (
+                            sort { $matched_parameter_key_diff->{$a}{'target_pos'} <=>
+                                   $matched_parameter_key_diff->{$b}{'target_pos'} }
+                            keys %{ $matched_parameter_key_diff } ) {
+                            my $ref_pos =
+                                $matched_parameter_key_diff->{$name}{'ref_pos'};
+                            push @reordered_bond_comb,
+                                $bond_combinations{$parameter_key}[$i][$ref_pos];
+                        }
+                        $bond_combinations{$parameter_key}[$i] =
+                            \@reordered_bond_comb;
+                    }
+
                     next;
                 }
 
