@@ -1013,7 +1013,7 @@ sub calc_favourable_angles
             my $unique_residue_key =
                 unique_residue_key( $residue_site->{$atom_id} );
             my ( $matched_residue_key ) =
-                @{ match_unique_residue_key( [ keys %{ $existing_bond_parameters } ],
+                @{ match_unique_residue_key( [ sort keys %existing_bond_parameters ],
                                              $unique_residue_key ) };
 
             my @ranges = ();  # For random selection.
