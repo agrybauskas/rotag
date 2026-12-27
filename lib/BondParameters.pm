@@ -956,80 +956,78 @@ sub combine_bond_and_energy
                     'attributes' => [ 'rotamer_id' ] }  );
     my %combined_parameters = ();
     for my $rotamer_id ( sort { $a <=> $b } keys %{ $bond_parameter_groups } ) {
-        my $atom_ids = $bond_parameter_groups->{$rotamer_id}{'atom_ids'};
+        my $bond_parameter_ids =
+            $bond_parameter_groups->{$rotamer_id}{'atom_ids'};
+
         my %visited_residue_keys = ();
-        for my $atom_id ( @{ $atom_ids } ) {
+        for my $bond_parameter_id ( @{ $bond_parameter_ids } ) {
             my $unique_residue_key =
-                unique_residue_key( $bond_parameters->{$atom_id} );
+                unique_residue_key( $bond_parameters->{$bond_parameter_id} );
             my $alt_unique_residue_key =
-                unique_residue_key( $bond_parameters->{$atom_id},
+                unique_residue_key( $bond_parameters->{$bond_parameter_id},
                                     { 'pdbx_auth_alt_id' => '.' } );
-
-            next if exists $visited_residue_keys{$unique_residue_key};
-            next if exists $visited_residue_keys{$alt_unique_residue_key};
-
             $visited_residue_keys{$unique_residue_key} = 1;
             $visited_residue_keys{$alt_unique_residue_key} = 1;
+        }
 
-            my @bond_parameter_names = ();
-            my @bond_parameter_values = ();
-            my $bond_parameter_ids =
-                $bond_parameter_groups->{$rotamer_id}{'atom_ids'};
-            for my $bond_parameter_id ( @{ $atom_ids } ) {
-                my $bond_parameter_name =
-                    $bond_parameters->{$bond_parameter_id}{'type'};
-                my $bond_parameter_units =
-                    $bond_parameters->{$bond_parameter_id}{'units'};
-                my $bond_parameter_value =
-                    $bond_parameters->{$bond_parameter_id}{'value'};
+        my @bond_parameter_names = ();
+        my @bond_parameter_values = ();
+        for my $bond_parameter_id ( @{ $bond_parameter_ids } ) {
+            my $bond_parameter_name =
+                $bond_parameters->{$bond_parameter_id}{'type'};
+            my $bond_parameter_units =
+                $bond_parameters->{$bond_parameter_id}{'units'};
+            my $bond_parameter_value =
+                $bond_parameters->{$bond_parameter_id}{'value'};
 
-                my @site_ids =
-                    map { $bond_parameters->{$bond_parameter_id}{$_} }
-                    grep { exists $bond_parameters->{$bond_parameter_id}{$_} }
-                        ( 'site_1_id', 'site_2_id', 'site_3_id', 'site_4_id' );
+            my @site_ids =
+                map { $bond_parameters->{$bond_parameter_id}{$_} }
+                grep { exists $bond_parameters->{$bond_parameter_id}{$_} }
+                    ( 'site_1_id', 'site_2_id', 'site_3_id', 'site_4_id' );
 
-                my @bond_parameter_all_parts =
-                    split /(-|\.)/, $bond_parameter_name;
-                my @bond_parameter_parts =
-                    map  { $bond_parameter_all_parts[$_] }
-                    grep { $_ % 2 == 0 }
-                         ( 0..$#bond_parameter_all_parts );
-                my @bond_parameter_delimiters =
-                    map  { $bond_parameter_all_parts[$_] }
-                    grep { $_ % 2 > 0 }
-                         ( 0..$#bond_parameter_all_parts );
-                my @updated_bond_parameter_all_parts = ();
-                for my $i ( 0..$#bond_parameter_parts ) {
-                    my $site_id = $site_ids[$i];
+            my @bond_parameter_all_parts =
+                split /(-|\.)/, $bond_parameter_name;
+            my @bond_parameter_parts =
+                map  { $bond_parameter_all_parts[$_] }
+                grep { $_ % 2 == 0 }
+                     ( 0..$#bond_parameter_all_parts );
+            my @bond_parameter_delimiters =
+                map  { $bond_parameter_all_parts[$_] }
+                grep { $_ % 2 > 0 }
+                     ( 0..$#bond_parameter_all_parts );
+            my @updated_bond_parameter_all_parts = ();
+            for my $i ( 0..$#bond_parameter_parts ) {
+                my $site_id = $site_ids[$i];
 
-                    if( defined $site_id && $site_id ne '.' ) {
-                        push @updated_bond_parameter_all_parts,
-                            $bond_parameter_parts[$i] . '{' . $site_id  . '}';
-                    } else {
-                        push @updated_bond_parameter_all_parts,
-                            $bond_parameter_parts[$i];
-                    }
-
-                    if( $i < $#bond_parameter_parts ) {
-                        push @updated_bond_parameter_all_parts,
-                            $bond_parameter_delimiters[$i];
-                    }
-                }
-                $bond_parameter_name =
-                    join "", @updated_bond_parameter_all_parts;
-
-                push @bond_parameter_names, $bond_parameter_name;
-
-                if( $bond_parameter_units eq 'degrees' ) {
-                    push @bond_parameter_values,
-                        $pi * ( $bond_parameter_value / 180.0 );
+                if( defined $site_id && $site_id ne '.' ) {
+                    push @updated_bond_parameter_all_parts,
+                        $bond_parameter_parts[$i] . '{' . $site_id  . '}';
                 } else {
-                    push @bond_parameter_values, $bond_parameter_value;
+                    push @updated_bond_parameter_all_parts,
+                        $bond_parameter_parts[$i];
+                }
+
+                if( $i < $#bond_parameter_parts ) {
+                    push @updated_bond_parameter_all_parts,
+                        $bond_parameter_delimiters[$i];
                 }
             }
+            $bond_parameter_name =
+                join "", @updated_bond_parameter_all_parts;
 
-            next if ! @bond_parameter_names;
+            push @bond_parameter_names, $bond_parameter_name;
 
+            if( $bond_parameter_units eq 'degrees' ) {
+                push @bond_parameter_values,
+                    $pi * ( $bond_parameter_value / 180.0 );
+            } else {
+                push @bond_parameter_values, $bond_parameter_value;
+            }
+        }
+
+        next if ! @bond_parameter_names;
+
+        for my $unique_residue_key ( sort keys %visited_residue_keys ) {
             my $parameter_comb = join ',', @bond_parameter_names;
 
             push @{ $combined_parameters{$unique_residue_key}
@@ -1041,20 +1039,6 @@ sub combine_bond_and_energy
                                         {'energy_combinations'} },
                 [ ( exists $bond_energy->{$rotamer_id} &&
                     exists $bond_energy->{$rotamer_id}{'value'} ?
-                    $bond_energy->{$rotamer_id}{'value'} : 0.0 ) ];
-
-            # HACK: more robust approach than simple addition to the hash
-            # should be found.
-            next if $unique_residue_key eq $alt_unique_residue_key;
-
-            push @{ $combined_parameters{$alt_unique_residue_key}
-                                        {$parameter_comb}
-                                        {'bond_combinations'} },
-                [ @bond_parameter_values ];
-            push @{ $combined_parameters{$alt_unique_residue_key}
-                                        {$parameter_comb}
-                                        {'energy_combinations'} },
-                [ ( defined $bond_energy->{$rotamer_id}{'value'} ?
                     $bond_energy->{$rotamer_id}{'value'} : 0.0 ) ];
         }
     }
